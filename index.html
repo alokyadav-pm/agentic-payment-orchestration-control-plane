@@ -82,6 +82,20 @@
     </section>
   </div>
 </div>
+
+<footer id="deployment-provenance-footer" style="max-width:1100px;margin:24px auto 32px;padding:14px 18px;background:#0f172a;border:1px solid #1e293b;border-radius:10px;color:#94a3b8;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:12px;line-height:1.6;">
+  <div style="display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between;align-items:center;">
+    <div><strong style="color:#e2e8f0;">Release:</strong> v2.1.0 &middot; <strong style="color:#e2e8f0;">Updated:</strong> 2026-12-20</div>
+    <div><strong style="color:#e2e8f0;">Execution Mode:</strong> Client-Side Interactive Simulation (14/14 FastAPI Backend CI Verified)</div>
+    <div><strong style="color:#e2e8f0;">Dataset / Scope:</strong> Synthetic Multi-Bank Payment Rails & ISO 20022 Payloads</div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;">
+      <a href="https://github.com/alokyadav-pm/agentic-payment-orchestration-control-plane" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:none;">Source Code</a>
+      <a href="https://github.com/alokyadav-pm/agentic-payment-orchestration-control-plane/actions/workflows/payment-ci.yml" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:none;">CI Workflow</a>
+      <a href="https://github.com/alokyadav-pm/agentic-payment-orchestration-control-plane/blob/main/docs/CONTRIBUTION_AND_APPROACH.md" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:none;">Scope &amp; Limitations</a>
+    </div>
+  </div>
+</footer>
+
 <script>
 let remaining = 1800, total = 0, authed = 0, recovered = 0;
 function renderKpis(last, ok) {
