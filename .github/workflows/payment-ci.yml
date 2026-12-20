@@ -14,4 +14,4 @@ jobs:
       - name: Install Dependencies
         run: pip install -r requirements.txt
       - name: Run 10 FastAPI ACID, TAP, Routing & ISO 20022 Tests
-        run: pytest -v tests/test_control_plane.py
+        run: python -m pytest -v tests/test_control_plane.py
