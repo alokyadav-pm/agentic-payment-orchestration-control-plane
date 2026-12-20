@@ -32,10 +32,12 @@
 </style>
 </head>
 <body>
+<nav id="portfolio-nav" style="max-width:1100px;margin:12px auto 0;padding:8px 14px;background:#0f172a;border:1px solid #1e293b;border-radius:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:12px;"><a href="https://alokyadav-pm.github.io/agentic-payment-orchestration-control-plane/" style="padding:5px 10px;border-radius:6px;background:#1e3a8a;color:#f8fafc;font-weight:600;text-decoration:none;border:1px solid #3b82f6;">RailPilot</a><a href="https://alokyadav-pm.github.io/ai-eval-gate-starter/" style="padding:5px 10px;border-radius:6px;color:#cbd5e1;text-decoration:none;border:1px solid transparent;">AI Eval Gate</a><a href="https://alokyadav-pm.github.io/ai-unit-economics-model/" style="padding:5px 10px;border-radius:6px;color:#cbd5e1;text-decoration:none;border:1px solid transparent;">AI Unit Economics</a><a href="https://alokyadav-pm.github.io/mcp-agent-boundary-lab/" style="padding:5px 10px;border-radius:6px;color:#cbd5e1;text-decoration:none;border:1px solid transparent;">MCP Governance</a><a href="https://alokyadav-pm.github.io/banking-cyber-defence-control-centre/" style="padding:5px 10px;border-radius:6px;color:#cbd5e1;text-decoration:none;border:1px solid transparent;">Banking Cyber Defence</a><a href="https://alokyadav-pm.github.io/sdd-api-uat-blueprint/" style="padding:5px 10px;border-radius:6px;color:#cbd5e1;text-decoration:none;border:1px solid transparent;">SDD & UAT</a><a href="https://github.com/alokyadav-pm" target="_blank" rel="noopener" style="padding:5px 10px;border-radius:6px;color:#38bdf8;text-decoration:none;margin-left:auto;">GitHub Profile &#8599;</a></nav>
+
 <div class="wrap">
   <header>
     <div>
-      <h1>Agentic &amp; Multi-Bank Payment Orchestration Control Plane</h1>
+      <h1>RailPilot — Agentic &amp; Multi-Bank Payment Orchestration Control Plane</h1>
       <div class="sub">Interactive Simulator: Visa TAP / VTS Tokens + Juspay Dynamic Routing + ACID Fleet Budget + ISO 20022 pacs.002</div>
     </div>
     <div class="pill">14/14 FastAPI CI Tests · 100% Synthetic</div>
@@ -49,7 +51,7 @@
       <label>Amount (EUR — Fleet Cap: 1,800.00)</label>
       <input id="amt" type="number" value="420" min="10" max="2500" />
       <label>Token Type</label>
-      <select id="tok"><option value="VTS_NETWORK_TOKEN">Visa VTS Network Token (+2.5% Auth Lift)</option><option value="RAW_PAN">Raw PAN (Auto-Upgrades on Soft Decline)</option></select>
+      <select id="tok"><option value="VTS_NETWORK_TOKEN">Visa VTS Network Token (+2.5% Auth Lift — illustrative simulation assumption)</option><option value="RAW_PAN">Raw PAN (Auto-Upgrades on Soft Decline)</option></select>
       <label>Optimization Priority</label>
       <select id="opt"><option value="AUTH_RATE">Maximize Authorization Rate</option><option value="COST">Minimize MDR Cost (bps)</option></select>
       <label>Fault / Attack Injection</label>
@@ -85,7 +87,7 @@
 
 <footer id="deployment-provenance-footer" style="max-width:1100px;margin:24px auto 32px;padding:14px 18px;background:#0f172a;border:1px solid #1e293b;border-radius:10px;color:#94a3b8;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:12px;line-height:1.6;">
   <div style="display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between;align-items:center;">
-    <div><strong style="color:#e2e8f0;">Release:</strong> v2.1.0 &middot; <strong style="color:#e2e8f0;">Updated:</strong> 2026-12-20</div>
+    <div><strong style="color:#e2e8f0;">Release:</strong> v2.2.0 &middot; <strong style="color:#e2e8f0;">Updated:</strong> 2026-12-20</div>
     <div><strong style="color:#e2e8f0;">Execution Mode:</strong> Client-Side Interactive Simulation (14/14 FastAPI Backend CI Verified)</div>
     <div><strong style="color:#e2e8f0;">Dataset / Scope:</strong> Synthetic Multi-Bank Payment Rails & ISO 20022 Payloads</div>
     <div style="display:flex;gap:14px;flex-wrap:wrap;">
