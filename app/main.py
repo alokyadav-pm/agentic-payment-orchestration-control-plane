@@ -6,7 +6,7 @@ from pydantic import BaseModel, Field
 
 from app.ledger import PaymentLedger
 from app.router import route_and_execute
-from app.iso20022 import build_pacs002_status_report, run_three_way_reconciliation
+from app.iso20022 import build_pacs002_status_report, run_three_way_reconciliation, reconcile_camt053_statement
 
 TAP_SHARED_SECRET = "synthetic-tap-demo-secret-key-2026"
 TIER3_HUMAN_APPROVAL_THRESHOLD_MINOR = 100000  # 1,000.00 major units
@@ -32,17 +32,27 @@ class PaymentRequest(BaseModel):
 class RefundRequest(BaseModel):
     amount_minor: int = Field(..., gt=0)
 
+class Camt053Entry(BaseModel):
+    end_to_end_id: str
+    settled_amount_minor: int = Field(..., gt=0)
+    currency: str = Field(default="EUR", pattern="^(EUR|INR|USD)$")
+    bank_ref: str = Field(default="BNK-STMT-001")
+
+class Camt053StatementRequest(BaseModel):
+    statement_id: str = Field(..., examples=["CAMT053-2026-12-20-EOD"])
+    entries: list[Camt053Entry]
+
 def create_app(db_path: str = ":memory:") -> FastAPI:
     app = FastAPI(
         title="Agentic & Multi-Bank Payment Orchestration Control Plane",
         version="1.0.0",
-        description="ACID Multi-Bank Orchestrator bridging Visa Intelligent Commerce (TAP/VTS), AP2 Mandates, Juspay-style Smart Routing, Soft-Decline Cascading & ISO 20022 Reconciliation (100% synthetic).",
+        description="ACID Multi-Bank Orchestrator bridging Visa Intelligent Commerce (TAP/VTS), AP2 Mandates, Juspay-style Smart Routing, Soft-Decline Cascading & ISO 20022 (pacs.002 + camt.053) Reconciliation (100% synthetic).",
     )
     ledger = PaymentLedger(db_path)
 
     @app.get("/health")
     def health():
-        return {"status": "ok", "audit_chain_intact": ledger.verify_hash_chain()}
+        return {"status": "ok", "version": "1.0.0", "audit_chain_intact": ledger.verify_hash_chain()}
 
     @app.get("/v1/budgets/{fleet_id}")
     def get_budget(fleet_id: str):
@@ -122,6 +132,13 @@ def create_app(db_path: str = ":memory:") -> FastAPI:
     @app.get("/v1/reconciliation/iso20022")
     def reconciliation():
         return run_three_way_reconciliation(ledger.list_payments(), ledger.verify_hash_chain())
+
+    @app.post("/v1/reconciliation/camt053")
+    def reconcile_camt053(req: Camt053StatementRequest):
+        entries = [e.model_dump() for e in req.entries]
+        report = reconcile_camt053_statement(ledger.list_payments(), entries, ledger.verify_hash_chain())
+        report["statement_id"] = req.statement_id
+        return report
 
     return app
 
